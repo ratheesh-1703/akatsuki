@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Choose Payment Method</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: black;
+      color: white;
+    }
+
+    .top-txt {
+      background-color: #111;
+      color: white;
+      padding: 10px 20px;
+      text-align: center;
+    }
+
+    .navbar {
+      background-color: #222;
+      color: white;
+      padding: 10px 20px;
+    }
+
+    .navbar .menu-items {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: white;
+    }
+
+    /* IMAGE as real element */
+    .image-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .payment-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 550px;
+      padding: 40px;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      color: white;
+      box-shadow: 0 0 25px rgba(255, 0, 70, 0.3);
+      text-align: center;
+    }
+
+    .payment-options button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      font-size: 16px;
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px #e91e63;
+    }
+
+    .payment-options button:hover {
+      background-color: #c2185b;
+      transform: translateY(-2px);
+      box-shadow: 0 0 15px #ff6090;
+    }
+
+    #upi-qr-modal {
+      display: none;
+      margin-top: 25px;
+    }
+
+    #confirmUpiPayment {
+      display: none;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #111;
+      color: #ccc;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    @media screen and (max-width: 768px) {
+      .payment-container {
+        padding: 20px;
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <body>
+    <section class=" top-txt ">
+        <div class="head container ">
+            <div class="head-txt ">
+                <p>Free shipping, 30-day return or refund guarantee.</p>
+            </div>
+            <div class="sing_in_up ">
+                <a href="login.html">SIGN IN</a>
+                <a href="login.html">SIGN UP</a>
+            </div>
+        </div>
+    </section>
+    <nav class="navbar">
+        <link rel="stylesheet" href="project.css">
+        <div class="navbar-container">
+            <input type="checkbox" name="" id="checkbox">
+            <div class="hamburger-lines">
+                <span class="line line1"></span>
+                <span class="line line2"></span>
+                <span class="line line3"></span>
+            </div>
+            <ul class="menu-items">
+                <li><a href="project.html">Home</a></li>
+                <li><a href="#sellers">Shop</a></li>
+                <li><a href="https://www.instagram.com/ratheesh_17?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==">Contact</a></li>
+            </ul>
+            <div class="logo">
+                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs/07def0109809547.5fed757d21e98.png" alt="Description of Image" style="height: 60px; width: 300px;">
+            </div>
+        </div>
+    </nav>
+
+  <!-- Full Image + Content over it -->
+  <div class="image-wrapper">
+    <img src="akatsuki.png" alt="Akatsuki Image" />
+    <div class="payment-container">
+      <h2>Select Payment Method</h2>
+      <div class="payment-options">
+        <button onclick="payNow('UPI')">Pay with UPI</button>
+        <button onclick="payNow('Card')">Pay with Debit/Credit Card</button>
+        <button onclick="payNow('NetBanking')">Net Banking</button>
+        <button onclick="payNow('CashOnDelivery')">Cash On Delivery</button>
+      </div>
+
+      <div id="upi-qr-modal">
+        <h3>Scan to Pay via GPay</h3>
+        <canvas id="upiQr"></canvas>
+        <br />
+        <button id="confirmUpiPayment" onclick="confirmUpi()">✅ I have completed the payment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+        <div class="footer-container container">
+            <div class="content_1">
+                <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs/07def0109809547.5fed757d21e98.png" alt="Description of Image" style="height: 100px; width: 300px;">
+                <p>The customer is at the heart of our<br>unique business model, which includes<br>design.</p>
+                <img src="https://i.postimg.cc/Nj9dgJ98/cards.png" alt="cards">
+            </div>
+            <div class="content_2">
+                <h4>SHOPPING</h4>
+                <a href="#sellers">Clothing Store</a>
+                <a href="#sellers">Trending Shoes</a>
+                <a href="#sellers">Accessories</a>
+                <a href="#sellers">Sale</a>
+            </div>
+            <div class="content_3">
+                <h4>SHOPPING</h4>
+                <a href="https://www.instagram.com/ratheesh_17?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==">Contact Us</a>
+                <a href="https://payment-method-sb.netlify.app/" target="_blank">Payment Method</a>
+                <a href="https://delivery-status-sb.netlify.app/" target="_blank">Delivery</a>
+                <a href="https://codepen.io/sandeshbodake/full/Jexxrv" target="_blank">Return and Exchange</a>
+            </div>
+            <div class="content_4">
+                <h4>NEWLETTER</h4>
+                <p>Be the first to know about new<br>arrivals, look books, sales & promos!</p>
+                <div class="f-mail">
+                    <input type="email" placeholder="Your Email">
+                    <i class='bx bx-envelope'></i>
+                </div>
+                <hr>
+            </div>
+        </div>
+        <div class="f-design">
+            <div class="f-design-txt container">
+                <p>Design and Code by Team Akatsuki</p>
+            </div>
+        </div>
+    </footer>
+
+  <!-- QR Code Script -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <script>
+    let actualCartTotal = 0;
+    let userEmail = null;
+
+    async function fetchCartTotal() {
+      const email = localStorage.getItem("userEmail") || localStorage.getItem("currentUser");
+      userEmail = email ? email.replace(/"/g, "") : null;
+
+      if (!userEmail) {
+        alert("Please login first.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      try {
+        const response = await fetch(`http://localhost:3000/api/cart?email=${userEmail}`);
+        const cartItems = await response.json();
+        actualCartTotal = cartItems.reduce((sum, item) => sum + item.product_price * item.quantity, 0);
+      } catch (error) {
+        alert("Could not load cart. Please try again.");
+      }
+    }
+
+    function confirmUpi() {
+      window.location.href = "thankyou.html";
+    }
+
+    async function payNow(method) {
+      if (!actualCartTotal || actualCartTotal <= 0) {
+        alert("Cart total not loaded. Please wait.");
+        return;
+      }
+
+      if (method === 'UPI') {
+        const upiId = "ratheesh1703@okhdfcbank";
+        const storeName = "Akatsuki";
+        const upiUrl = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(storeName)}&am=${actualCartTotal.toFixed(2)}&cu=INR`;
+
+        const qrModal = document.getElementById("upi-qr-modal");
+        const canvas = document.getElementById("upiQr");
+        qrModal.style.display = "block";
+
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (typeof QRCode !== "undefined" && QRCode.toCanvas) {
+          QRCode.toCanvas(canvas, upiUrl, { width: 200, margin: 1 }, function (err) {
+            if (!err) {
+              document.getElementById("confirmUpiPayment").style.display = "inline-block";
+            } else {
+              alert("Could not generate QR.");
+            }
+          });
+        } else {
+          alert("QR library not loaded.");
+        }
+      } else if (method === 'Card') {
+        window.location.href = "https://payment-method-sb.netlify.app/";
+      } else if (method === 'CashOnDelivery') {
+        window.location.href = "thankyou.html";
+      } else {
+        window.location.href = `https://your-payment-gateway.com/${method.toLowerCase()}`;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", fetchCartTotal);
+  </script>
+</body>
+</html>

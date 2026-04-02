@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Billing Page</title>
+  <link rel="stylesheet" href="billingcss.css">
+  <link rel="stylesheet" href="project.css">
+  <style>
+    body {
+      background: url('akatsukireg.png') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .billing-container {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 30px;
+      background: rgba(0, 0, 0, 0.65);
+      border: 2px solid #ff3c78;
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .billing-container header {
+      font-size: 32px;
+      text-align: center;
+      color: #ff3c78;
+      margin-bottom: 20px;
+      font-family: 'Bebas Neue', sans-serif;
+    }
+
+    .billing-container label {
+      font-weight: bold;
+      margin-bottom: 6px;
+      display: block;
+      color: #ffffff;
+    }
+
+    .billing-container input,
+    .billing-container select {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      margin-bottom: 15px;
+    }
+
+    .billing-container input:focus,
+    .billing-container select:focus {
+      background: rgba(255, 255, 255, 0.2);
+      outline: none;
+    }
+
+    ::placeholder {
+      color: #ccc;
+    }
+
+    .column {
+      display: flex;
+      gap: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .column {
+        flex-direction: column;
+      }
+    }
+
+    .gender-option {
+      display: flex;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .gender label {
+      color: white;
+    }
+
+    .buy-now button {
+      width: 100%;
+      padding: 14px;
+      font-size: 18px;
+      background: linear-gradient(90deg, #ff3c78, #ff0000);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .buy-now button:hover {
+      background: #d22c5c;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<section class="top-txt">
+  <div class="head container">
+    <div class="head-txt">
+      <p>Free shipping, 30-day return or refund guarantee.</p>
+    </div>
+    <div class="sing_in_up">
+      <a href="login.html">SIGN IN</a>
+      <a href="login.html">SIGN UP</a>
+    </div>
+  </div>
+</section>
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <input type="checkbox" name="" id="checkbox">
+    <div class="hamburger-lines">
+      <span class="line line1"></span>
+      <span class="line line2"></span>
+      <span class="line line3"></span>
+    </div>
+    <ul class="menu-items">
+      <li><a href="project.html">Home</a></li>
+      <li><a href="#sellers">Shop</a></li>
+      <li><a href="https://www.instagram.com/ratheesh_17">Contact</a></li>
+    </ul>
+    <div class="logo">
+      <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs/07def0109809547.5fed757d21e98.png" alt="Logo" style="height: 60px; width: 300px;">
+    </div>
+  </div>
+</nav>
+
+<!-- Billing Container -->
+<section class="billing-container">
+  <header>Registration Form</header>
+  <p style="font-weight: bold; margin-bottom: 20px;">Total Amount to Pay: ₹<span id="cart-total">0</span></p>
+
+  <form class="form" id="billingForm">
+  <div class="input-box">
+    <label>Full Name</label>
+    <input required name="full_name" placeholder="Enter full name" type="text">
+  </div>
+
+  <div class="column">
+    <div class="input-box">
+      <label>Phone Number</label>
+      <input required name="phone" placeholder="Enter phone number" type="tel">
+    </div>
+
+    <div class="input-box">
+      <label>Birth Date</label>
+      <input required name="birthdate" type="date">
+    </div>
+  </div>
+
+  <div class="gender-box">
+    <label>Gender</label>
+    <div class="gender-option">
+      <div class="gender">
+        <input checked name="gender" value="Male" type="radio">
+        <label>Male</label>
+      </div>
+      <div class="gender">
+        <input name="gender" value="Female" type="radio">
+        <label>Female</label>
+      </div>
+      <div class="gender">
+        <input name="gender" value="Prefer not to say" type="radio">
+        <label>Prefer not to say</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="input-box address">
+    <label>Address</label>
+    <input required name="address" placeholder="Enter street address" type="text">
+
+    <div class="column">
+      <div class="select-box">
+        <select name="country">
+          <option hidden>Country</option>
+          <option>USA</option>
+          <option>UK</option>
+          <option>Germany</option>
+          <option>Japan</option>
+          <option>India</option>
+        </select>
+      </div>
+
+      <input required name="city" placeholder="Enter your city" type="text">
+    </div>
+  </div>
+
+  <div class="buy-now">
+    <button type="submit">Buy Now</button>
+  </div>
+</form>
+
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-container container">
+    <div class="content_1">
+      <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs/07def0109809547.5fed757d21e98.png" alt="Logo" style="height: 100px; width: 300px;">
+      <p>The customer is at the heart of our<br>unique business model, which includes<br>design.</p>
+      <img src="https://i.postimg.cc/Nj9dgJ98/cards.png" alt="cards">
+    </div>
+    <div class="content_2">
+      <h4>SHOPPING</h4>
+      <a href="#sellers">Clothing Store</a>
+      <a href="#sellers">Trending Shoes</a>
+      <a href="#sellers">Accessories</a>
+      <a href="#sellers">Sale</a>
+    </div>
+    <div class="content_3">
+      <h4>SHOPPING</h4>
+      <a href="https://www.instagram.com/ratheesh_17">Contact Us</a>
+      <a href="https://payment-method-sb.netlify.app/" target="_blank">Payment Method</a>
+      <a href="https://delivery-status-sb.netlify.app/" target="_blank">Delivery</a>
+      <a href="https://codepen.io/sandeshbodake/full/Jexxrv" target="_blank">Return and Exchange</a>
+    </div>
+    <div class="content_4">
+      <h4>NEWSLETTER</h4>
+      <p>Be the first to know about new<br>arrivals, look books, sales & promos!</p>
+      <div class="f-mail">
+        <input type="email" placeholder="Your Email">
+        <i class='bx bx-envelope'></i>
+      </div>
+      <hr>
+    </div>
+  </div>
+  <div class="f-design">
+    <div class="f-design-txt container">
+      <p>Design and Code by Team Akatsuki</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Audio + JavaScript -->
+<audio id="ninjaSound" src="https://raw.githubusercontent.com/avinashkranjan/Akatsuki-Audio/master/akatsuki-transition.mp3" preload="auto"></audio>
+<script>
+// =========================
+//  LOAD CART TOTAL
+// =========================
+document.addEventListener("DOMContentLoaded", async () => {
+  const userEmail = localStorage.getItem("userEmail");  // ✅ FIXED
+
+  if (!userEmail) {
+    alert("Please login to continue.");
+    window.location.href = "login.html";
+    return;
+  }
+
+  try {
+    const res = await fetch(`http://localhost:3000/api/cart?email=${userEmail}`);
+    const cartItems = await res.json();
+
+    let total = 0;
+    cartItems.forEach(item => {
+      total += item.product_price * item.quantity;
+    });
+
+    document.getElementById("cart-total").textContent = total.toFixed(2);
+    document.getElementById("billingForm").dataset.cartTotal = total;
+
+  } catch (err) {
+    console.error("Failed to load cart:", err);
+    alert("Error loading your cart. Please try again.");
+  }
+});
+
+
+// =========================
+//  SUBMIT BILLING DETAILS
+// =========================
+document.getElementById("billingForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const userEmail = localStorage.getItem("userEmail");  // ✅ FIXED
+  const total = this.dataset.cartTotal || 0;
+
+  // Get form values
+  const fullName = document.querySelector('input[name="full_name"]').value;
+  const phone = document.querySelector('input[name="phone"]').value;
+  const address = document.querySelector('input[name="address"]').value;
+  const city = document.querySelector('input[name="city"]').value;
+
+  try {
+    const response = await fetch("http://localhost:3000/api/billing", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: userEmail,
+        full_name: fullName,
+        address,
+        city,
+        zip_code: "000000",
+        phone,
+        total
+      })
+    });
+
+    const result = await response.text();
+    console.log("Billing saved:", result);
+
+    document.getElementById("ninjaSound").play();
+    document.querySelector('.buy-now button').textContent = "Redirecting...";
+
+    setTimeout(() => {
+      window.location.href = "payment.html";
+    }, 2000);
+
+  } catch (err) {
+    console.error("Error saving billing:", err);
+    alert("Failed to save billing info.");
+  }
+});
+</script>
+
+
+</body>
+</html>

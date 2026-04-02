@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="project.css" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0d0d0d;
+      color: #fff;
+      margin: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .cart-background {
+      background-image: url('https://i.pinimg.com/originals/c4/cf/28/c4cf28b522a529298a8827fb42777b9f.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 60px 20px;
+      min-height: 100vh;
+    }
+
+    .cart-section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 12px;
+      border: 2px solid rgba(255, 60, 120, 0.4);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+      transition: 0.3s ease-in-out;
+    }
+
+    .cart-section:hover {
+      border-color: rgba(255, 60, 120, 0.7);
+      box-shadow: 0 0 20px rgba(255, 60, 120, 0.4);
+    }
+
+    h1, h4, span, .cart-total {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 1px;
+      color: #ff3c78;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding: 15px;
+      border-bottom: 1px solid #ccc;
+      background-color: rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+    }
+
+    .cart-item img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      margin-right: 20px;
+      border-radius: 10px;
+    }
+
+    .cart-item .details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cart-item .details span {
+      font-size: 16px;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .cart-item .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .cart-item .controls button {
+      padding: 8px 12px;
+      font-size: 16px;
+      background-color: #ff3c78;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .cart-item .controls button:hover {
+      background-color: #d62857;
+      transform: scale(1.05);
+    }
+
+    .cart-total {
+      text-align: right;
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .cart-actions {
+      text-align: right;
+      margin-top: 20px;
+    }
+
+    .cart-actions button {
+      background-color: #ff3c78;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .cart-actions button:hover {
+      background-color: #d62857;
+      animation: rasengan-spin 0.5s linear;
+    }
+
+    @keyframes rasengan-spin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.1); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top banner -->
+  <section class="top-txt">
+    <div class="head container">
+      <div class="head-txt">
+        <p>Free shipping, 30-day return or refund guarantee.</p>
+      </div>
+      <div class="sing_in_up">
+        <a href="login.html">SIGN IN</a>
+        <a href="login.html">SIGN UP</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <input type="checkbox" id="checkbox">
+      <div class="hamburger-lines">
+        <span class="line line1"></span>
+        <span class="line line2"></span>
+        <span class="line line3"></span>
+      </div>
+      <ul class="menu-items">
+        <li><a href="project.html">Home</a></li>
+        <li><a href="#sellers">Shop</a></li>
+        <li><a href="https://www.instagram.com/ratheesh_17">Contact</a></li>
+      </ul>
+      <div class="logo">
+        <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs/07def0109809547.5fed757d21e98.png"
+          alt="Logo" style="height: 60px; width: 300px;">
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cart Section -->
+  <section class="cart-background">
+    <div class="cart-section">
+      <h1>Your Shopping Cart</h1>
+      <ul id="cart-items" style="list-style: none; padding: 0;"></ul>
+      <div class="cart-total" id="cart-total">Total: ₹0</div>
+      <div class="cart-actions">
+        <button onclick="checkout()">Proceed to Checkout</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container container">
+      <div class="content_1">
+        <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs/07def0109809547.5fed757d21e98.png" alt="Logo" style="height: 100px; width: 300px;">
+        <p>The customer is at the heart of our<br>unique business model, which includes<br>design.</p>
+        <img src="https://i.postimg.cc/Nj9dgJ98/cards.png" alt="cards">
+      </div>
+      <div class="content_2">
+        <h4>SHOPPING</h4>
+        <a href="#sellers">Clothing Store</a>
+        <a href="#sellers">Trending Shoes</a>
+        <a href="#sellers">Accessories</a>
+        <a href="#sellers">Sale</a>
+      </div>
+      <div class="content_3">
+        <h4>INFORMATION</h4>
+        <a href="https://www.instagram.com/ratheesh_17">Contact Us</a>
+        <a href="https://payment-method-sb.netlify.app/" target="_blank">Payment Method</a>
+        <a href="https://delivery-status-sb.netlify.app/" target="_blank">Delivery</a>
+        <a href="https://codepen.io/sandeshbodake/full/Jexxrv" target="_blank">Return and Exchange</a>
+      </div>
+      <div class="content_4">
+        <h4>NEWSLETTER</h4>
+        <p>Be the first to know about new<br>arrivals, look books, sales & promos!</p>
+        <div class="f-mail">
+          <input type="email" placeholder="Your Email">
+          <i class='bx bx-envelope'></i>
+        </div>
+        <hr>
+      </div>
+    </div>
+    <div class="f-design">
+      <div class="f-design-txt container">
+        <p>Design and Code by Team Akatsuki</p>
+      </div>
+    </div>
+    <div style="height: 80px;"></div>
+  </footer>
+
+  <!-- Cart JS -->
+<script>
+// Always use ONLY this key for logged-in user
+const userEmail = (localStorage.getItem("userEmail") || "").replace(/"/g, "");
+
+// Fetch and render cart items
+async function fetchCartItems() {
+  if (!userEmail) {
+    alert("Please login to view your cart.");
+    window.location.href = "login.html";
+    return;
+  }
+
+  try {
+    const res = await fetch(`http://localhost:3000/api/cart?email=${userEmail}`);
+    const cartItems = await res.json();
+
+    const cartList = document.getElementById("cart-items");
+    const cartTotal = document.getElementById("cart-total");
+
+    cartList.innerHTML = "";
+    let total = 0;
+
+    cartItems.forEach(item => {
+      total += item.product_price * item.quantity;
+
+      const li = document.createElement("li");
+      li.classList.add("cart-item");
+
+      // Use item.id instead of item.cart_id to match your backend
+      li.innerHTML = `
+        <img src="${item.product_image}" alt="${item.product_name}">
+        <div class="details">
+          <span>${item.product_name}</span>
+          <span>₹${item.product_price} × <span id="qty-${item.id}">${item.quantity}</span></span>
+        </div>
+        <div class="controls">
+          <button onclick="updateCartItem(${item.id}, 'decrease')">−</button>
+          <button onclick="updateCartItem(${item.id}, 'increase')">+</button>
+          <button onclick="updateCartItem(${item.id}, 'remove')" style="background:#ff4c4c">🗑️</button>
+        </div>
+      `;
+
+      cartList.appendChild(li);
+    });
+
+    cartTotal.textContent = `Total: ₹${total.toFixed(2)}`;
+  } catch (err) {
+    console.error("Failed to fetch cart:", err);
+    alert("Could not load cart items.");
+  }
+}
+
+// Update cart item (increase, decrease, remove)
+async function updateCartItem(id, action) {
+  if (!id || !action) {
+    console.error("Missing id or action:", { id, action });
+    return;
+  }
+
+  try {
+    const res = await fetch("http://localhost:3000/api/cart/update", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, action }) // only id & action
+    });
+
+    const data = await res.json();
+    if (data.success) {
+      fetchCartItems(); // re-render cart
+    } else {
+      alert(data.message || "Failed to update cart.");
+    }
+  } catch (err) {
+    console.error("Error updating cart:", err);
+    alert("Server error updating cart.");
+  }
+}
+
+// Proceed to checkout
+function checkout() {
+  window.location.href = "billing.html";
+}
+
+// Initial fetch
+fetchCartItems();
+
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Akatsuki | Thank You</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: #000;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .clouds {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://i.redd.it/2qnvw97kicx61.jpg');
+      background-size: cover;
+      background-position: center;
+      animation: fadein 3s ease-in-out;
+      z-index: 1;
+      filter: brightness(0.3);
+    }
+
+    @keyframes fadein {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .thank-you {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      animation: zoomFade 1.2s ease-out forwards;
+      transform: scale(0);
+    }
+
+    @keyframes zoomFade {
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .checkmark {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 30px;
+    }
+
+    .checkmark svg {
+      stroke: #e91e63;
+      stroke-width: 6;
+      fill: none;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: dash 1s ease forwards;
+    }
+
+    @keyframes dash {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .thank-you h1 {
+      font-size: 60px;
+      color: #e91e63;
+      text-shadow: 0 0 10px #e91e63;
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #e91e63; }
+      to { text-shadow: 0 0 20px #ff6090; }
+    }
+
+    .thank-you p {
+      font-size: 20px;
+      margin-top: 10px;
+      opacity: 0.85;
+    }
+
+    .glitch {
+      position: relative;
+      color: #e91e63;
+      animation: glitch 2s infinite;
+    }
+
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      20% { transform: translate(-2px, 2px); }
+      40% { transform: translate(2px, -1px); }
+      60% { transform: translate(-1px, -2px); }
+      80% { transform: translate(1px, 1px); }
+      100% { transform: translate(0); }
+    }
+  </style>
+</head>
+<body onclick="redirectToHome()">
+  <div class="clouds"></div>
+
+  <div class="thank-you">
+    <div class="checkmark">
+      <svg viewBox="0 0 52 52">
+        <path d="M14 27 l10 10 l20 -20" />
+      </svg>
+    </div>
+    <h1 class="glitch">Thank You!</h1>
+    <p>Your Akatsuki-level order has been placed successfully.</p>
+    <p>Redirecting to home in 10 seconds...</p>
+  </div>
+
+  <!-- Akatsuki Ambient Sound -->
+  <audio autoplay>
+    <source src="https://files.catbox.moe/k6b27s.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    // Auto redirect after 10 seconds
+    setTimeout(() => {
+      window.location.href = "project.html";
+    }, 10000);
+
+    // Redirect on click
+    function redirectToHome() {
+      window.location.href = "project.html";
+    }
+  </script>
+</body>
+</html>
